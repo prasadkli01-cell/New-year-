@@ -11,15 +11,17 @@ html,body{width:100%;height:100%;overflow:hidden;background:#02030a;color:#eef1f
 #sky{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;background:#02030a;cursor:grab}
 .glass{background:rgba(14,18,42,.62);border:1px solid rgba(140,170,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.pill{height:38px;min-width:38px;padding:0 10px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 0 14px rgba(80,220,255,.12)}
-#topBar{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.pill{height:38px;min-width:38px;padding:0 10px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 0 14px rgba(80,220,255,.12);position:relative;overflow:hidden}
+#topBar{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;transition:opacity .4s ease}
 #topBar>*{pointer-events:auto}
 #topRight{display:flex;gap:5px}
-#starBadge{color:#ffd76a}
+#starBadge{color:#ffd76a;user-select:none;-webkit-user-select:none;touch-action:none}
+#holdBar{position:absolute;left:0;bottom:0;height:2.5px;width:0%;background:linear-gradient(90deg,#63e8ff,#ff85b8,#ffd76a);opacity:0;transition:opacity .2s}
 .off{opacity:.5}
-#centerHero{position:fixed;z-index:3;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 58px);text-align:center;pointer-events:none;text-shadow:0 0 12px #000}
+#centerHero{position:fixed;z-index:3;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 58px);text-align:center;pointer-events:none;text-shadow:0 0 12px #000;transition:opacity .4s ease}
 #heroTitle{font-size:clamp(20px,6.4vw,38px);font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#63e8ff,#ff85b8,#ffd76a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 #heroSub{font-size:13px;opacity:.85;margin-top:3px;overflow-wrap:anywhere}
+#storyLine{font-size:11px;color:#ffd76a;opacity:.85;margin-top:5px;letter-spacing:.3px}
 #countdown{display:flex;justify-content:center;gap:6px;margin-top:10px}
 .unit{min-width:62px;padding:7px 4px;border-radius:14px}
 .unit b{display:block;font-size:24px;font-variant-numeric:tabular-nums;color:#63e8ff}
@@ -28,41 +30,71 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #big.beat{animation:beat .9s ease-out}
 @keyframes beat{0%{transform:scale(1.5);opacity:.2}30%{opacity:1}100%{transform:scale(1)}}
 #hint{font-size:11px;opacity:.6;margin-top:8px}
-#bottomDock{position:fixed;z-index:5;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);max-width:480px;margin:0 auto;display:flex;gap:8px;padding:7px;border-radius:30px;opacity:0;transform:translateY(28px);pointer-events:none;transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+#bottomDock{position:fixed;z-index:5;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);max-width:480px;margin:0 auto;display:flex;gap:6px;padding:6px;border-radius:30px;opacity:0;transform:translateY(28px);pointer-events:none;transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
 #bottomDock.visible{opacity:1;transform:translateY(0);pointer-events:auto}
-#bottomDock button{flex:1;height:44px;border-radius:22px;font-size:13px;font-weight:700;background:rgba(255,255,255,.07);white-space:nowrap}
-.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,3,10,.65)}
+#bottomDock button{flex:1;height:44px;border-radius:22px;font-size:12px;font-weight:700;background:rgba(255,255,255,.07);white-space:nowrap;padding:0 6px}
+.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,3,10,.72)}
 .modal.open{display:flex}
-.card{position:relative;width:100%;max-width:380px;max-height:86vh;overflow-y:auto;border-radius:22px;padding:22px 18px 18px;background:rgba(14,18,42,.94);border:1px solid rgba(255,133,184,.4);box-shadow:0 0 40px rgba(255,95,162,.25);animation:pop .3s ease-out}
-@keyframes pop{from{transform:scale(.85);opacity:0}}
-.card h2{font-size:19px;margin-bottom:12px;color:#ff9cc6;overflow-wrap:anywhere;padding-right:24px}
-.card p{line-height:1.65;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.card{position:relative;width:100%;max-width:390px;max-height:86vh;overflow-y:auto;border-radius:22px;padding:22px 18px 18px;background:rgba(14,18,42,.95);border:1px solid rgba(255,133,184,.4);box-shadow:0 0 40px rgba(255,95,162,.25);animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+.card h2{font-size:18px;margin-bottom:12px;color:#ff9cc6;overflow-wrap:anywhere;padding-right:28px}
+.card p{line-height:1.65;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.08)}
-.card input,.card textarea{width:100%;margin:4px 0 12px;padding:11px;border-radius:12px;border:1px solid rgba(140,170,255,.3);background:#060815;color:#fff;font:inherit;font-size:16px}
-.card label{font-size:12px;opacity:.75}
-.cta{width:100%;margin-top:14px;height:46px;border-radius:23px;font-weight:800;background:linear-gradient(90deg,#63e8ff,#ff85b8);color:#0a0818}
-#sign{text-align:right;margin-top:14px;color:#63e8ff;font-style:italic}
+.card textarea{width:100%;margin:4px 0 10px;padding:11px;border-radius:12px;border:1px solid rgba(140,170,255,.3);background:#060815;color:#fff;font:inherit;font-size:15px;resize:none}
+.cta{width:100%;margin-top:10px;height:44px;border-radius:22px;font-weight:800;font-size:14px;background:linear-gradient(90deg,#63e8ff,#ff85b8);color:#0a0818;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.cta.sec{background:rgba(255,255,255,.09);color:#eef1ff;border:1px solid rgba(140,170,255,.28)}
+.cta.gold{background:linear-gradient(90deg,#ffd76a,#ff85b8);color:#0a0818}
+.cta.claimed{background:rgba(125,255,176,.16);color:#7dffb0;border:1px solid rgba(125,255,176,.45)}
+#sign{text-align:right;margin-top:12px;color:#63e8ff;font-style:italic;font-size:14px}
+#noteDays{margin-top:6px;text-align:right;font-size:11.5px;color:#ffd76a;opacity:.85}
+.replyBox{margin-top:16px;padding-top:14px;border-top:1px solid rgba(140,170,255,.2)}
+.replyBox label{display:block;font-size:12.5px;color:#ff9cc6;margin-bottom:6px;font-weight:600}
+.giftFrame{position:relative;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,215,106,.55);background:#070918;box-shadow:0 0 28px rgba(255,133,184,.25);margin-bottom:12px}
+.giftFrame img{display:block;width:100%;height:auto;max-height:52vh;object-fit:cover}
+.giftFallback{display:none;padding:28px 16px;text-align:center;font-size:13px;color:#ffd76a;line-height:1.5}
+.jarBox{padding:18px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,215,106,.3);text-align:center;min-height:110px;display:flex;align-items:center;justify-content:center;transition:opacity .25s ease,transform .25s ease}
+.jarBox.swap{opacity:0;transform:scale(.95)}
+.jarCount{text-align:center;font-size:11px;opacity:.6;margin-top:8px}
+.inboxSec{margin-top:14px;padding-top:12px;border-top:1px solid rgba(140,170,255,.2)}
+.inboxHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.inboxHead span{font-size:13px;font-weight:700;color:#63e8ff}
+.miniBtn{padding:4px 9px;border-radius:12px;font-size:11px;font-weight:600;background:rgba(255,255,255,.1);color:#eef1ff}
+.inboxList{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.inboxItem{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(140,170,255,.18);font-size:13px;line-height:1.45}
+.inboxMeta{display:flex;justify-content:space-between;font-size:10.5px;opacity:.65;margin-bottom:4px;color:#ffd76a}
+.inboxEmpty{font-size:12.5px;opacity:.6;text-align:center;padding:12px 0}
+.testGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.testGrid button{height:40px;border-radius:14px;font-size:12px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(140,170,255,.22);padding:0 8px}
 #toast{position:fixed;z-index:12;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);transform:translateX(-50%);width:max-content;max-width:90vw;padding:9px 16px;border-radius:20px;font-size:13px;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
 #toast.show{opacity:1}
-@media (max-height:520px){.unit{min-width:52px;padding:3px}.unit b{font-size:17px}#hint,#heroSub{display:none}#big{font-size:80px}}
+#pulseGlow{position:fixed;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 90px rgba(255,95,162,0);transition:box-shadow .35s ease}
+#pulseGlow.active{box-shadow:inset 0 0 95px rgba(255,95,162,.55)}
+#exitClean{position:fixed;z-index:8;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;display:none}
+body.clean #topBar,body.clean #centerHero,body.clean #bottomDock{opacity:0;pointer-events:none}
+body.clean #exitClean{display:block}
+@media (max-height:520px){.unit{min-width:52px;padding:3px}.unit b{font-size:17px}#hint,#heroSub,#storyLine{display:none}#big{font-size:80px}}
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
+<div id="pulseGlow"></div>
 
 <div id="topBar">
-  <button id="starBadge" class="pill glass" aria-label="Love stars found">⭐ 0/5</button>
+  <button id="starBadge" class="pill glass" aria-label="Love stars found">⭐ 0/5<span id="holdBar"></span></button>
   <div id="topRight">
-    <button id="testBtn" class="pill glass">Test 12:00</button>
+    <button id="hugBtn" class="pill glass" aria-label="Send Heartbeat">💓</button>
+    <button id="camBtn" class="pill glass" aria-label="Clean Screenshot Mode">📷</button>
     <button id="musicBtn" class="pill glass off" aria-label="Music">🎵</button>
     <button id="sfxBtn" class="pill glass" aria-label="Sound effects">🔊</button>
-    <button id="editBtn" class="pill glass" aria-label="Personalize">✏️</button>
   </div>
 </div>
+
+<button id="exitClean" class="pill glass" aria-label="Exit clean view">✕</button>
 
 <div id="centerHero">
   <div id="heroTitle">Our 2027 Sky</div>
   <div id="heroSub"></div>
+  <div id="storyLine"></div>
   <div id="countdown">
     <div class="unit glass"><b id="cd">00</b><span>days</span></div>
     <div class="unit glass"><b id="ch">00</b><span>hours</span></div>
@@ -75,7 +107,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 <div id="bottomDock" class="glass">
   <button id="wishBtn">🌠 Wish</button>
-  <button id="noteBtn">💌 2027 Note</button>
+  <button id="jarBtn">✨ Star Jar</button>
+  <button id="giftBtn">🎁 Gift</button>
+  <button id="noteBtn">💌 Note</button>
 </div>
 
 <div class="modal" id="loveModal"><div class="card"><button class="x">✕</button><h2 id="loveTitle"></h2><p id="loveText"></p></div></div>
@@ -84,24 +118,54 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   <textarea id="wishInput" rows="3" maxlength="90" placeholder="In 2027, I wish…"></textarea>
   <button class="cta" id="launchWish">Launch ✨</button></div></div>
 
-<div class="modal" id="noteModal"><div class="card"><button class="x">✕</button><h2 id="noteTitle"></h2><p id="noteText"></p><div id="sign"></div></div></div>
+<div class="modal" id="jarModal"><div class="card"><button class="x">✕</button><h2>✨ Star Jar for Nandana</h2>
+  <div class="jarBox" id="jarBox"><p id="jarText"></p></div>
+  <div class="jarCount" id="jarCount"></div>
+  <button class="cta" id="nextJar">Pick Another Star ✨</button></div></div>
 
-<div class="modal" id="editModal"><div class="card"><button class="x">✕</button><h2>✏️ Personalize</h2>
-  <label for="inHer">Her name</label><input id="inHer" maxlength="20">
-  <label for="inYou">Your name</label><input id="inYou" maxlength="20">
-  <label for="inSub">Midnight subtitle</label><input id="inSub" maxlength="80">
-  <label for="inNote">Love note</label><textarea id="inNote" rows="7"></textarea>
-  <button class="cta" id="saveBtn">Save</button></div></div>
+<div class="modal" id="giftModal"><div class="card"><button class="x">✕</button><h2>🎁 Midnight Gift for Nandana</h2>
+  <div class="giftFrame">
+    <img id="giftImg" alt="Our 2027 Midnight Gift">
+    <div class="giftFallback" id="giftFallback">Upload your photo as <b>gift.png</b> in the same GitHub folder to display it here ✨</div>
+  </div>
+  <a class="cta gold" id="downloadGift" download="Our-2027-Gift.png">⬇️ Download Photo</a>
+  <button class="cta sec" id="claimGift">Claim Gift 💝</button>
+</div></div>
+
+<div class="modal" id="noteModal"><div class="card"><button class="x">✕</button><h2 id="noteTitle"></h2><p id="noteText"></p><div id="sign"></div><div id="noteDays"></div>
+  <div class="replyBox">
+    <label for="replyInput">💌 Send a message to Krishnaprasad</label>
+    <textarea id="replyInput" rows="3" maxlength="300" placeholder="Write something for me…"></textarea>
+    <button class="cta" id="sendReply">Send Message ✨</button>
+  </div>
+</div></div>
+
+<div class="modal" id="testModal"><div class="card"><button class="x">✕</button><h2>⚙️ Hidden Menu</h2>
+  <div class="testGrid">
+    <button id="tCountdown">⏱️ Test 12:00 (10s)</button>
+    <button id="tMidnight">🎆 Midnight Now</button>
+    <button id="tLive">⟲ Live Clock</button>
+    <button id="tReset">⭐ Reset Stars</button>
+  </div>
+  <div class="inboxSec">
+    <div class="inboxHead">
+      <span>📥 Nandana's Responses</span>
+      <button class="miniBtn" id="clearInbox">Clear</button>
+    </div>
+    <div class="inboxList" id="inboxList"></div>
+  </div>
+</div></div>
 
 <div id="toast" class="glass"></div>
 
 <script>
 "use strict";
-/* ===== EDIT THESE before sending the file ===== */
 const CONFIG = {
   her: "Nandana",
   you: "Krishnaprasad",
   yourInitials: "K",
+  sinceDate: "2025-12-31", // Change to your exact anniversary date (YYYY-MM-DD)
+  giftImage: "gift.png",   // Upload your picture as gift.png in the same GitHub folder
   subtitle: "Another year, the same favourite person ✨",
   note: "Happy New Year 2027, Babyyy.. 😘 ✨❤️\n\nEe yearil enikku kittiya ettavum valiya gift nee thanneyaanu. Distance ethra undengilum, ninte oru text-um chiriyum mathi ente full day bright aakaan.\n\nThank you for being my constant, my peace, and my favorite person to annoy. 2027-il namukku iniyum orupaadu memories undakkanam—more late-night talks, more laughs, and hopefully meetups too.\n\nNo matter how chaotic life gets, I’m always right here by your side. Stepping into 2027 with you feels like the best start ever. Love you loads! 💫",
   secrets: [
@@ -110,6 +174,18 @@ const CONFIG = {
     "With you I don't have to pretend to be anyone else.",
     "You make the smallest moments the ones I remember most.",
     "When I picture the future, you are already in it."
+  ],
+  jarNotes: [
+    "Whenever you miss me, close your eyes and remember I'm just one call or text away—always.",
+    "Bad day aano? Deep breath edukk... njaan ivide thanne undu, ready to listen to everything.",
+    "Distance ethra undengilum, ente manassil nee eppozhum ettavum aduthu thanneyaanu. ❤️",
+    "Remember to drink water, eat properly, and take care of yourself—enikku vendi. 🥺",
+    "Ninte oru chiri mathi ente full mood change aakaan. Keep smiling, babyyy ✨",
+    "Even on the days we're busy, you're still my favorite notification.",
+    "Overthink cheyyanda—no matter what happens, I'm not going anywhere. Always on your team.",
+    "One day ee distance ellam theerum, and we'll look back at all these late-night calls and laugh.",
+    "You are doing so well, even on the days you feel tired. I'm really proud of you. 💫",
+    "Just a random reminder: I love you way more than I can put into words. 😘"
   ]
 };
 
@@ -128,13 +204,11 @@ function project(p){
   if (z < .5) return null;
   return {x: W / 2 + x * F / z, y: H / 2 - y * F / z, z, s: F / z};
 }
-/* screen point -> world point at given depth, for the current camera */
 function unproject(sx, sy, d){
   const x = (sx - W / 2) / F * d, y = -(sy - H / 2) / F * d;
   const wy = y * cam.cp + d * cam.sp, z1 = -y * cam.sp + d * cam.cp;
   return {x: x * cam.cy + z1 * cam.sy, y: wy, z: -x * cam.sy + z1 * cam.cy};
 }
-/* same, but for the front-facing view */
 const front = (fx, fy, d) => ({x: (fx - .5) * W / F * d, y: -(fy - .5) * H / F * d, z: d});
 const dir = (yaw, pitch, r) => {const a = yaw * Math.PI / 180, b = pitch * Math.PI / 180; return {x: Math.sin(a) * Math.cos(b) * r, y: Math.sin(b) * r, z: Math.cos(a) * Math.cos(b) * r};};
 
@@ -300,6 +374,25 @@ function drawTwins(t){
   });
 }
 
+/* ---------- heartbeat waves ---------- */
+let pulses = [];
+function drawPulses(dt){
+  pulses = pulses.filter(p => (p.t += dt / 1.5) < 1);
+  for (const p of pulses){
+    const r = p.t * Math.max(W, H) * .65, a = (1 - p.t) * .65;
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = "#ff5fa2"; ctx.lineWidth = 2.5 * (1 - p.t) + .8;
+    ctx.beginPath(); ctx.arc(W / 2, H * .48, r, 0, TAU); ctx.stroke();
+    const hs = 20 + p.t * Math.min(W, H) * .32;
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i++){
+      const h = heartPt(i / 40 * TAU);
+      const x = W / 2 + h.x * hs, y = H * .48 - h.y * hs;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke(); ctx.restore();
+  }
+}
+
 /* ---------- name constellation ---------- */
 let nameStars = [], nameT = 0;
 function buildName(){
@@ -324,7 +417,6 @@ function buildName(){
 function drawName(t, dt){
   nameT = Math.max(0, Math.min(1, nameT + (celebrating ? dt / 4.5 : -dt / 1.5)));
   if (nameT <= 0) return;
-  /* soft dark veil so the name stays readable over the fireworks */
   ctx.save(); ctx.globalCompositeOperation = "source-over"; ctx.translate(W / 2, H * .49); ctx.scale(1, .34);
   const veil = ctx.createRadialGradient(0, 0, 0, 0, 0, W * .7);
   veil.addColorStop(0, "rgba(3,4,12,.82)"); veil.addColorStop(.65, "rgba(3,4,12,.6)"); veil.addColorStop(1, "rgba(3,4,12,0)");
@@ -406,7 +498,7 @@ function explode(r){
   const sphere = (n, speed, life, trail, grav, col, jit) => {
     for (let i = 0; i < n; i++){const u = onSphere(speed * (jit ? rand(.35, 1) : rand(.9, 1.05))); add(u.x, u.y, u.z, life * rand(.75, 1.15), trail, grav, col);}
   };
-  const k = 2.1 * R; /* initial speed so that radius ends near R with drag 2.1 */
+  const k = 2.1 * R;
   if (type === "peony"){sphere(110, k, 1.6, 3, .9); sphere(30, k * .45, 1.2, 2, .9, "#ffffff");}
   else if (type === "chrysanthemum"){sphere(150, k * 1.1, 2.1, 8, .8, null, false);}
   else if (type === "willow"){sphere(100, k * .9, 3.2, 12, 2.1, null, true);}
@@ -414,7 +506,6 @@ function explode(r){
     const n = type === "heart" ? 90 : 72, tilt = rand(-1, 1);
     for (let i = 0; i < n; i++){
       const a = i / n * TAU, h = type === "heart" ? heartPt(a) : {x: Math.cos(a), y: Math.sin(a) * Math.cos(tilt)};
-      /* shape lies in the screen plane so it reads clearly from the current view */
       const x = h.x * k, y = h.y * k, z = type === "ring" ? Math.sin(a) * Math.sin(tilt) * k : 0;
       const y2 = y * cam.cp + z * cam.sp, z1 = -y * cam.sp + z * cam.cp;
       add(x * cam.cy + z1 * cam.sy, y2, -x * cam.sy + z1 * cam.cy, rand(1.8, 2.1), 3, .35);
@@ -525,6 +616,15 @@ const Sound = (() => {
       if (type === "heart") [523.25, 659.25, 783.99, 987.77, 1318.5].forEach((f, i) => tone("sine", f, t + .12 + i * .06, 2, .05, out, .08));
     } catch (e) {}
   };
+  api.heartbeat = () => {
+    if (!ac || !api.sfxOn) return;
+    try {
+      const t = ac.currentTime, out = output(0);
+      tone("sine", 82, t, .22, .55, out, .01, 36);
+      tone("sine", 74, t + .22, .28, .48, out, .01, 32);
+      tone("sine", 880, t + .08, 1.1, .06, out, .05);
+    } catch (e) {}
+  };
   api.tick = last => {
     if (!ac || !api.sfxOn) return;
     try {tone("triangle", last ? 1320 : 880, ac.currentTime, .18, .18, output(0));} catch (e) {}
@@ -562,11 +662,47 @@ const Sound = (() => {
 })();
 ["pointerdown","touchend","click","keydown"].forEach(e => document.addEventListener(e, Sound.unlock, {capture: true, passive: true}));
 
+/* ---------- local inbox storage ---------- */
+const INBOX_KEY = "sky2027_inbox_v1";
+function getInbox(){
+  try {return JSON.parse(localStorage.getItem(INBOX_KEY)) || [];} catch (e) {return [];}
+}
+function saveResponse(type, text){
+  const item = {type, text, time: new Date().toLocaleString([], {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"})};
+  const list = getInbox();
+  list.unshift(item);
+  try {localStorage.setItem(INBOX_KEY, JSON.stringify(list.slice(0, 50)));} catch (e) {}
+}
+function renderInbox(){
+  const items = getInbox(), el = $("inboxList");
+  if (!items.length){
+    el.innerHTML = '<div class="inboxEmpty">No messages or wishes yet ✨</div>';
+    return;
+  }
+  el.innerHTML = "";
+  for (const it of items){
+    const d = document.createElement("div"); d.className = "inboxItem";
+    const meta = document.createElement("div"); meta.className = "inboxMeta";
+    meta.textContent = (it.type === "wish" ? "🌠 2027 Wish" : "💌 Message") + " · " + (it.time || "");
+    const body = document.createElement("div"); body.textContent = it.text;
+    d.appendChild(meta); d.appendChild(body); el.appendChild(d);
+  }
+}
+
+/* ---------- days together ---------- */
+function daysTogether(){
+  const start = new Date(CONFIG.sinceDate + "T00:00:00").getTime();
+  if (isNaN(start)) return "";
+  const days = Math.max(1, Math.floor((Date.now() - start) / 86400000));
+  return "💫 " + days + " days of us";
+}
+
 /* ---------- countdown + midnight ---------- */
-let celebrating = false, testEnd = 0, testing = false, showStart = 0, nextShot = 0, lastSec = -1;
+let celebrating = false, testing = false, testEnd = 0, showStart = 0, nextShot = 0, lastSec = -1;
 function setText(){
   $("heroSub").textContent = celebrating ? CONFIG.subtitle : testing ? "Preview countdown…" : "Counting down to 2027 with " + CONFIG.her;
   $("heroTitle").textContent = celebrating ? "Happy New Year 2027" : "Our 2027 Sky";
+  $("storyLine").textContent = daysTogether();
 }
 function celebrate(){
   celebrating = true; showStart = performance.now(); nextShot = 0;
@@ -578,7 +714,7 @@ function celebrate(){
 function goLive(){
   testing = false; celebrating = false; lastSec = -1;
   timers.forEach(clearTimeout); timers = []; rockets = [];
-  $("testBtn").textContent = "Test 12:00"; $("hint").style.display = "";
+  $("hint").style.display = "";
   $("bottomDock").classList.remove("visible");
   document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
   setText();
@@ -629,6 +765,7 @@ function frame(now){
   drawHeartConstellation(t, 1 - nameT * 2);
   ctx.globalCompositeOperation = "lighter";
   drawFireworks(dt);
+  drawPulses(dt);
   drawName(t, dt);
   ctx.globalCompositeOperation = "source-over";
   drawTwins(t); drawLove(t); drawMeteors(t, dt);
@@ -672,13 +809,46 @@ function tap(x, y){
   if (!hit){launch(x, y); return;}
   const first = !hit.found; hit.found = true;
   const n = love.filter(s => s.found).length;
-  $("starBadge").textContent = "⭐ " + n + "/5";
+  $("starBadge").childNodes[0].nodeValue = "⭐ " + n + "/5";
   $("loveTitle").textContent = "⭐ Secret " + (hit.i + 1) + " for " + CONFIG.her;
   $("loveText").textContent = CONFIG.secrets[hit.i];
   if (first && n === 5) $("loveText").textContent += "\n\nYou found all five. Close this and look up 💖";
   $("loveModal").dataset.finale = first && n === 5 ? "1" : "";
   Sound.chime(); open("loveModal");
 }
+
+/* ---------- 10s hidden menu hold on starBadge ---------- */
+let holdRaf = 0, holdStart = 0, heldTriggered = false;
+function stopHold(){
+  cancelAnimationFrame(holdRaf); holdRaf = 0;
+  $("holdBar").style.opacity = "0"; $("holdBar").style.width = "0%";
+}
+function tickHold(){
+  const elapsed = performance.now() - holdStart;
+  if (elapsed >= 1500){
+    $("holdBar").style.opacity = "1";
+    $("holdBar").style.width = Math.min(100, (elapsed / 10000) * 100) + "%";
+  }
+  if (elapsed >= 10000){
+    heldTriggered = true; stopHold();
+    try {if (navigator.vibrate) navigator.vibrate([40, 40, 80]);} catch (e) {}
+    Sound.chime(); renderInbox(); open("testModal");
+    return;
+  }
+  holdRaf = requestAnimationFrame(tickHold);
+}
+$("starBadge").addEventListener("pointerdown", () => {
+  heldTriggered = false; holdStart = performance.now();
+  cancelAnimationFrame(holdRaf); holdRaf = requestAnimationFrame(tickHold);
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev => $("starBadge").addEventListener(ev, stopHold));
+$("starBadge").onclick = () => {
+  if (heldTriggered){heldTriggered = false; return;}
+  const s = love.find(s => !s.found);
+  if (!s){toast("All 5 found 💖"); volley(5, 260); return;}
+  cam.goal = {yaw: s.yaw * Math.PI / 180, pitch: s.pitch * Math.PI / 180};
+  toast("Here's a golden star. Tap it!");
+};
 
 /* ---------- UI ---------- */
 let toastTimer;
@@ -689,22 +859,24 @@ function close(m){
   if (m.dataset.finale){m.dataset.finale = ""; volley(10, 260);}
 }
 document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => {if (e.target === m || e.target.classList.contains("x")) close(m);}));
-$("starBadge").onclick = () => {
-  const s = love.find(s => !s.found);
-  if (!s){toast("All 5 found 💖"); volley(5, 260); return;}
-  cam.goal = {yaw: s.yaw * Math.PI / 180, pitch: s.pitch * Math.PI / 180};
-  toast("Here's a golden star. Tap it!");
+
+$("hugBtn").onclick = () => {
+  try {if (navigator.vibrate) navigator.vibrate([90, 80, 120]);} catch (e) {}
+  Sound.heartbeat();
+  pulses.push({t: 0}); setTimeout(() => pulses.push({t: 0}), 240);
+  $("pulseGlow").classList.add("active"); setTimeout(() => $("pulseGlow").classList.remove("active"), 600);
+  toast("Sending you a warm hug 💓");
 };
-$("testBtn").onclick = () => {
-  if (testing){goLive(); return;}
-  goLive(); testing = true; testEnd = Date.now() + 10000; $("testBtn").textContent = "⟲ Live"; cam.goal = {yaw: 0, pitch: 0}; setText();
-};
+$("camBtn").onclick = () => document.body.classList.add("clean");
+$("exitClean").onclick = () => document.body.classList.remove("clean");
 $("musicBtn").onclick = () => {Sound.toggleMusic(); $("musicBtn").classList.toggle("off", !Sound.musicOn);};
 $("sfxBtn").onclick = () => {Sound.toggleSfx(); $("sfxBtn").textContent = Sound.sfxOn ? "🔊" : "🔇"; $("sfxBtn").classList.toggle("off", !Sound.sfxOn);};
+
 $("wishBtn").onclick = () => open("wishModal");
 $("launchWish").onclick = () => {
   const text = $("wishInput").value.trim();
   if (!text){toast("Type your wish first 🌠"); return;}
+  saveResponse("wish", text);
   $("wishInput").value = ""; $("wishInput").blur(); close($("wishModal"));
   setTimeout(() => {
     trig();
@@ -712,31 +884,63 @@ $("launchWish").onclick = () => {
     Sound.chime();
   }, 350);
 };
+
+let jarIdx = -1;
+function showJarNote(){
+  let next = Math.random() * CONFIG.jarNotes.length | 0;
+  if (next === jarIdx) next = (next + 1) % CONFIG.jarNotes.length;
+  jarIdx = next;
+  $("jarBox").classList.add("swap");
+  setTimeout(() => {
+    $("jarText").textContent = CONFIG.jarNotes[jarIdx];
+    $("jarCount").textContent = "Star " + (jarIdx + 1) + " of " + CONFIG.jarNotes.length;
+    $("jarBox").classList.remove("swap");
+  }, 180);
+}
+$("jarBtn").onclick = () => {if (jarIdx < 0) showJarNote(); open("jarModal");};
+$("nextJar").onclick = () => {Sound.chime(); showJarNote();};
+
+/* Gift modal with image + download */
+const gImg = $("giftImg"), gDl = $("downloadGift"), gFb = $("giftFallback");
+gImg.src = CONFIG.giftImage;
+gDl.href = CONFIG.giftImage;
+gImg.onerror = () => {gImg.style.display = "none"; gFb.style.display = "block";};
+$("giftBtn").onclick = () => open("giftModal");
+$("claimGift").onclick = () => {
+  const b = $("claimGift");
+  b.textContent = "Claimed! Forever Yours ✅💖";
+  b.classList.remove("sec"); b.classList.add("claimed");
+  Sound.chime(); close($("giftModal")); volley(6, 260);
+};
+
 $("noteBtn").onclick = () => {
   $("noteTitle").textContent = "My Dearest " + CONFIG.her + ",";
   $("noteText").textContent = CONFIG.note;
   $("sign").textContent = "Forever yours, " + CONFIG.you;
+  $("noteDays").textContent = daysTogether();
   open("noteModal");
 };
-$("editBtn").onclick = () => {
-  $("inHer").value = CONFIG.her; $("inYou").value = CONFIG.you; $("inSub").value = CONFIG.subtitle; $("inNote").value = CONFIG.note;
-  open("editModal");
-};
-$("saveBtn").onclick = () => {
-  const her = $("inHer").value.trim() || CONFIG.her, you = $("inYou").value.trim() || CONFIG.you;
-  if (you !== CONFIG.you) CONFIG.yourInitials = (Array.from(you)[0] || "").toUpperCase();
-  CONFIG.her = her; CONFIG.you = you;
-  CONFIG.subtitle = $("inSub").value.trim(); CONFIG.note = $("inNote").value;
-  try {localStorage.setItem("sky2027v3", JSON.stringify(CONFIG));} catch (e) {}
-  setText(); if (celebrating) buildName();
-  close($("editModal")); toast("Saved ✨");
+$("sendReply").onclick = () => {
+  const text = $("replyInput").value.trim();
+  if (!text){toast("Write a little message first 💌"); return;}
+  saveResponse("message", text);
+  $("replyInput").value = ""; $("replyInput").blur();
+  close($("noteModal")); Sound.chime(); volley(4, 240);
+  toast("Message sent to " + CONFIG.you + " 💖");
 };
 
+/* Hidden menu buttons */
+$("tCountdown").onclick = () => {close($("testModal")); goLive(); testing = true; testEnd = Date.now() + 10000; cam.goal = {yaw: 0, pitch: 0}; setText();};
+$("tMidnight").onclick = () => {close($("testModal")); testing = true; celebrate();};
+$("tLive").onclick = () => {close($("testModal")); goLive();};
+$("tReset").onclick = () => {
+  love.forEach(s => s.found = false);
+  $("starBadge").childNodes[0].nodeValue = "⭐ 0/5";
+  close($("testModal")); toast("Stars reset ⭐");
+};
+$("clearInbox").onclick = () => {try {localStorage.removeItem(INBOX_KEY);} catch (e) {} renderInbox(); toast("Cleared");};
+
 /* ---------- start ---------- */
-try {
-  const saved = JSON.parse(localStorage.getItem("sky2027v3"));
-  if (saved) ["her","you","yourInitials","subtitle","note"].forEach(k => {if (typeof saved[k] === "string") CONFIG[k] = saved[k];});
-} catch (e) {}
 resize(); setText();
 window.addEventListener("load", resize);
 window.addEventListener("resize", resize);
